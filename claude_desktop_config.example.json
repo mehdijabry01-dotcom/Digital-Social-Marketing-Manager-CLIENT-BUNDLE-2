@@ -1,0 +1,47 @@
+{
+  "_comment": "Template de config MCP pour Claude Desktop. Copie ce fichier vers : macOS ~/Library/Application Support/Claude/claude_desktop_config.json · Windows %APPDATA%\\Claude\\claude_desktop_config.json · Linux ~/.config/Claude/claude_desktop_config.json. Remplace les <PLACEHOLDERS> par tes vraies clés. Redémarre Claude Desktop après modification.",
+  "mcpServers": {
+    "nano-banana": {
+      "command": "npx",
+      "args": ["-y", "@nano-banana/mcp-server"],
+      "env": {
+        "GEMINI_API_KEY": "<YOUR_GEMINI_API_KEY>"
+      }
+    },
+    "kling-ai": {
+      "command": "npx",
+      "args": ["-y", "@kling/mcp-server"],
+      "env": {
+        "KLING_ACCESS_KEY": "<YOUR_KLING_ACCESS_KEY>",
+        "KLING_SECRET_KEY": "<YOUR_KLING_SECRET_KEY>"
+      }
+    },
+    "canva": {
+      "command": "npx",
+      "args": ["-y", "@canva/mcp-server"],
+      "env": {
+        "CANVA_API_KEY": "<YOUR_CANVA_API_KEY>"
+      }
+    },
+    "perplexity": {
+      "_comment": "Optionnel — fallback WebSearch + WebFetch si non configuré",
+      "command": "npx",
+      "args": ["-y", "@perplexity/mcp-server"],
+      "env": {
+        "PERPLEXITY_API_KEY": "<YOUR_PERPLEXITY_API_KEY>"
+      }
+    },
+    "scheduled-tasks": {
+      "_comment": "Optionnel — pour planifier des tâches récurrentes (ex. veille concurrentielle quotidienne)",
+      "command": "npx",
+      "args": ["-y", "@anthropic/scheduled-tasks-mcp"]
+    }
+  },
+  "_notes": [
+    "1. Ne JAMAIS commit ce fichier avec les vraies clés dans un repo public.",
+    "2. Pour rotation des clés : régénérer depuis le dashboard du fournisseur, puis mettre à jour ici.",
+    "3. Si un MCP est en panne : le retirer temporairement de cette config plutôt que de laisser une clé invalide (Claude Desktop loggue les erreurs).",
+    "4. Pour les commandes MCP custom (autres que via npx), adapter command + args. Voir documentation officielle Claude Desktop.",
+    "5. Sur macOS : si npx n'est pas trouvé, ajouter le chemin complet dans command (ex. '/usr/local/bin/npx' ou '/opt/homebrew/bin/npx')."
+  ]
+}
